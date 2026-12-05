@@ -384,6 +384,8 @@ function check(){
   const str=sel.map(i=>tl[i].s).join('-'),eq=i=>D.words[i].s.join('-')==str;
   const wi=WW[W].find(i=>!solved(i)&&eq(i));
   if(wi!==undefined){accept(wi);return}
+  const pre=WW[W].some(i=>!solved(i)&&D.words[i].s.join('-').startsWith(str+'-'));
+  if(pre)return;
   const other=D.words.findIndex((w,i)=>w.w!=W&&!(w.w==SEC&&secLocked())&&!solved(i)&&eq(i));
   if(other>=0){const o=D.worlds[D.words[other].w];say('Esa palabra es de '+o.e+' '+o.n+': arrastra el tablero hasta allí',3200);clearSel();return}
   if(D.words.some((w,i)=>solved(i)&&eq(i))){say('Esa ya la tienes');clearSel();return}
