@@ -368,7 +368,7 @@ function status(){const z=zone(),r=WW[W].filter(i=>!solved(i));if(!r.length)retu
   const by={};r.forEach(i=>{const n=D.words[i].s.length;by[n]=(by[n]||0)+1});
   return 'Faltan '+r.length+': '+Object.keys(by).map(n=>by[n]+' de '+n+' síl.').join(' · ')}
 function say(t,ms){clearTimeout(mt);$('msg').textContent=t||status();if(t)mt=setTimeout(()=>{$('msg').textContent=status()},ms||2300)}
-function pop(ks){ks.forEach(k=>{const e=els.get(k);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});setTimeout(()=>ks.forEach(k=>els.get(k).classList.remove('pop')),520)}
+function pop(ks){ks.forEach(k=>{const e=els.get(k);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});setTimeout(()=>ks.forEach(k=>{const e=els.get(k);if(e)e.classList.remove('pop')}),520)}
 function visible(ks){const vw=bd.clientWidth,vh=bd.clientHeight;
   return ks.every(k=>{const c=cells.get(k),x=view.tx+c.x*CS*view.z,y=view.ty+c.y*CS*view.z,s=CS*view.z;return x>=0&&y>=0&&x+s<=vw&&y+s<=vh})}
 function enter(k){touched=false;show('world');setWorld(k);fit(k,false);
