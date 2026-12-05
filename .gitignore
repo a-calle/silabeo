@@ -2,3 +2,4 @@ node_modules/
 android/
 release.keystore
 *.keystore
+# build trigger
